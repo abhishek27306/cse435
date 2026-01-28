@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Project & Research Paper Fast-Track Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .timeline {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .timeline h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .phase {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .phase h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .phase-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .section {
+            margin: 40px 0;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .shortcut-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .shortcut-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .shortcut-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .shortcut-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .shortcut-card ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .shortcut-card ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .tool-box {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tool-box h3 {
+            color: #1976d2;
+            margin-bottom: 15px;
+        }
+        
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tool-tag {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid #1976d2;
+            color: #1976d2;
+            font-weight: 500;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .topic-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .topic-item {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .topic-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .journal-list {
+            background: #f5f5f5;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .journal-list h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .journal-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .journal-list ul li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .pro-tip {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+        
+        .pro-tip:before {
+            content: "💡 PRO TIP: ";
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Fast-Track CS Project & Research Paper Guide</h1>
+            <p>Complete Your Societal Impact Project in 40 Days</p>
+        </header>
+        
+        <div class="content">
+            <!-- Timeline Overview -->
+            <div class="timeline">
+                <h2>📅 40-Day Timeline Overview</h2>
+                
+                <div class="phase">
+                    <h3><span class="phase-number">1</span>Days 1-20: Project Development Phase</h3>
+                    <ul>
+                        <li><strong>Days 1-3:</strong> Topic selection & problem identification</li>
+                        <li><strong>Days 4-8:</strong> Literature survey (50 papers)</li>
+                        <li><strong>Days 9-15:</strong> Methodology design & implementation</li>
+                        <li><strong>Days 16-18:</strong> Result generation & analysis</li>
+                        <li><strong>Days 19-20:</strong> Presentation preparation & defense</li>
+                    </ul>
+                </div>
+                
+                <div class="phase">
+                    <h3><span class="phase-number">2</span>Days 21-40: Publication Phase</h3>
+                    <ul>
+                        <li><strong>Days 21-30:</strong> Research paper writing</li>
+                        <li><strong>Days 31-35:</strong> Report finalization & formatting</li>
+                        <li><strong>Days 36-38:</strong> Journal selection & submission</li>
+                        <li><strong>Days 39-40:</strong> Communication & follow-up</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Shortcuts Section -->
+            <div class="section">
+                <h2>⚡ Key Shortcuts & Strategies</h2>
+                
+                <div class="shortcut-grid">
+                    <div class="shortcut-card">
+                        <h3>1. Topic Selection Shortcuts</h3>
+                        <ul>
+                            <li>Use Google Scholar trends for hot topics</li>
+                            <li>Check recent conference proceedings (ICSE, CHI, AAAI)</li>
+                            <li>Browse UN SDG goals for societal issues</li>
+                            <li>Search "recent advances in [domain] 2024"</li>
+                            <li>Use arXiv recent papers filter</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="shortcut-card">
+                        <h3>2. Literature Survey Speedup</h3>
+                        <ul>
+                            <li>Use Connected Papers for paper networks</li>
+                            <li>Read only Abstract, Intro, Conclusion</li>
+                            <li>Use AI tools (ChatGPT, Claude) for summaries</li>
+                            <li>Focus on survey papers (covers 50+ papers)</li>
+                            <li>Use Zotero for automatic citation management</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="shortcut-card">
+                        <h3>3. Rapid Development</h3>
+                        <ul>
+                            <li>Use pre-trained models (HuggingFace)</li>
+                            <li>Clone GitHub repos with similar problems</li>
+                            <li>Use Kaggle datasets instead of collecting data</li>
+                            <li>Implement MVP first, optimize later</li>
+                            <li>Use Google Colab for free GPU access</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="shortcut-card">
+                        <h3>4. Paper Writing Acceleration</h3>
+                        <ul>
+                            <li>Use LaTeX templates (Overleaf)</li>
+                            <li>Write Results section first (easiest)</li>
+                            <li>Use reference managers (Mendeley, Zotero)</li>
+                            <li>Parallel writing: divide sections among team</li>
+                            <li>Use Grammarly/Quillbot for proofreading</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="shortcut-card">
+                        <h3>5. Quick Publication Strategy</h3>
+                        <ul>
+                            <li>Target open-access journals (faster review)</li>
+                            <li>Submit to preprint servers (arXiv) first</li>
+                            <li>Choose journals with <90 day review time</li>
+                            <li>Use Journal Finder tools</li>
+                            <li>Prepare everything before submission</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="shortcut-card">
+                        <h3>6. Result Generation Tips</h3>
+                        <ul>
+                            <li>Use visualization libraries (matplotlib, seaborn)</li>
+                            <li>Compare with baseline methods only</li>
+                            <li>Focus on 3-4 key metrics</li>
+                            <li>Use statistical tests for validation</li>
+                            <li>Create result templates early</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mini Project Topics -->
+            <div class="section">
+                <h2>🎯 Quick Mini Project Topics (Societal Impact)</h2>
+                
+                <div class="topic-list">
+                    <div class="topic-item">Fake News Detection using NLP</div>
+                    <div class="topic-item">Mental Health Chatbot</div>
+                    <div class="topic-item">Traffic Congestion Predictor</div>
+                    <div class="topic-item">Crop Disease Detection (Image Recognition)</div>
+                    <div class="topic-item">Flood/Disaster Early Warning System</div>
+                    <div class="topic-item">Education Access Platform (Rural Areas)</div>
+                    <div class="topic-item">Waste Management Optimizer</div>
+                    <div class="topic-item">Air Quality Predictor</div>
+                    <div class="topic-item">Healthcare Appointment System</div>
+                    <div class="topic-item">Accessible Apps for Disabled</div>
+                    <div class="topic-item">Cyberbullying Detection</div>
+                    <div class="topic-item">Job Skill Matching Platform</div>
+                </div>
+                
+                <div class="pro-tip">
+                    Choose problems with readily available datasets (Kaggle, UCI ML Repository) to save 5-7 days of data collection time.
+                </div>
+            </div>
+            
+            <!-- Essential Tools -->
+            <div class="section">
+                <h2>🛠️ Essential Tools & Resources</h2>
+                
+                <div class="tool-box">
+                    <h3>Literature Survey Tools</h3>
+                    <div class="tools">
+                        <span class="tool-tag">Google Scholar</span>
+                        <span class="tool-tag">Connected Papers</span>
+                        <span class="tool-tag">Semantic Scholar</span>
+                        <span class="tool-tag">ResearchGate</span>
+                        <span class="tool-tag">IEEE Xplore</span>
+                        <span class="tool-tag">arXiv</span>
+                    </div>
+                </div>
+                
+                <div class="tool-box">
+                    <h3>Development Tools</h3>
+                    <div class="tools">
+                        <span class="tool-tag">Google Colab</span>
+                        <span class="tool-tag">Jupyter Notebook</span>
+                        <span class="tool-tag">VS Code</span>
+                        <span class="tool-tag">GitHub</span>
+                        <span class="tool-tag">HuggingFace</span>
+                        <span class="tool-tag">TensorFlow/PyTorch</span>
+                    </div>
+                </div>
+                
+                <div class="tool-box">
+                    <h3>Writing & Citation Tools</h3>
+                    <div class="tools">
+                        <span class="tool-tag">Overleaf (LaTeX)</span>
+                        <span class="tool-tag">Zotero</span>
+                        <span class="tool-tag">Mendeley</span>
+                        <span class="tool-tag">Grammarly</span>
+                        <span class="tool-tag">Google Docs</span>
+                        <span class="tool-tag">Reference Formatter</span>
+                    </div>
+                </div>
+                
+                <div class="tool-box">
+                    <h3>Dataset Sources</h3>
+                    <div class="tools">
+                        <span class="tool-tag">Kaggle</span>
+                        <span class="tool-tag">UCI ML Repository</span>
+                        <span class="tool-tag">Google Dataset Search</span>
+                        <span class="tool-tag">Data.gov</span>
+                        <span class="tool-tag">OpenML</span>
+                        <span class="tool-tag">Papers With Code</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Target Journals -->
+            <div class="section">
+                <h2>📚 Target Journals (Fast Review Process)</h2>
+                
+                <div class="journal-list">
+                    <h3>Open Access Journals (Faster Publication)</h3>
+                    <ul>
+                        <li><strong>IEEE Access</strong> - Multidisciplinary, 4-6 weeks review, High Impact</li>
+                        <li><strong>PLOS ONE</strong> - Broad scope, 60 days average review</li>
+                        <li><strong>Scientific Reports (Nature)</strong> - Fast review, good reputation</li>
+                        <li><strong>Sustainability (MDPI)</strong> - Social impact focus, 15 days review</li>
+                        <li><strong>Applied Sciences (MDPI)</strong> - CS/Engineering focus, rapid review</li>
+                        <li><strong>Electronics (MDPI)</strong> - Tech focus, 14 days first decision</li>
+                        <li><strong>Frontiers in Computer Science</strong> - Open access, fast review</li>
+                    </ul>
+                </div>
+                
+                <div class="journal-list">
+                    <h3>Conference Proceedings (Quickest Path)</h3>
+                    <ul>
+                        <li><strong>IEEE Conference Proceedings</strong> - Domain specific, faster than journals</li>
+                        <li><strong>ACM Digital Library</strong> - CS focus, good for mini projects</li>
+                        <li><strong>Springer LNCS</strong> - Conference proceedings with good reputation</li>
+                        <li><strong>Local/Regional Conferences</strong> - Fastest acceptance (2-4 weeks)</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h3>⚠️ Important Note on Publication Timeline</h3>
+                    <p><strong>Realistic Timeline:</strong> Even "fast" journals take 30-90 days for initial review. Acceptance typically takes 2-6 months after submission. For a 40-day project, focus on:</p>
+                    <ul>
+                        <li>Submitting to preprint servers (arXiv, SSRN) - Immediate visibility</li>
+                        <li>Targeting student conferences with 2-4 week review cycles</li>
+                        <li>Preparing manuscript ready for submission by Day 40</li>
+                        <li>Following up actively with journals for status updates</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Detailed Day-by-Day Plan -->
+            <div class="section">
+                <h2>📋 Detailed Day-by-Day Execution Plan</h2>
+                
+                <div class="phase">
+                    <h3>Days 1-3: Topic Selection</h3>
+                    <ul>
+                        <li><strong>Day 1:</strong> Browse UN SDG goals + recent CS conferences for trending topics</li>
+                        <li><strong>Day 2:</strong> Shortlist 3 topics, check dataset availability on Kaggle</li>
+                        <li><strong>Day 3:</strong> Finalize topic, define problem statement, identify 5 key papers</li>
+                    </ul>
+                </div>
+                
+                <div class="phase">
+                    <h3>Days 4-8: Literature Survey (50 Papers)</h3>
+                    <ul>
+                        <li><strong>Day 4:</strong> Find 1-2 survey papers in your domain (covers 30-40 papers)</li>
+                        <li><strong>Day 5-6:</strong> Use Connected Papers to find 20 related papers, read abstracts only</li>
+                        <li><strong>Day 7:</strong> Read Introduction & Conclusion of 15 most relevant papers</li>
+                        <li><strong>Day 8:</strong> Create comparison table, identify research gap, organize in Zotero</li>
+                    </ul>
+                    <div class="pro-tip">
+                        Don't read entire papers! Focus on Abstract, Introduction, Methodology (diagrams), and Conclusion sections only.
+                    </div>
+                </div>
+                
+                <div class="phase">
+                    <h3>Days 9-15: Methodology & Implementation</h3>
+                    <ul>
+                        <li><strong>Day 9:</strong> Design methodology diagram, identify required libraries/tools</li>
+                        <li><strong>Day 10:</strong> Set up development environment, download datasets</li>
+                        <li><strong>Day 11-12:</strong> Data preprocessing & exploratory analysis</li>
+                        <li><strong>Day 13-14:</strong> Core implementation (use pre-trained models if possible)</li>
+                        <li><strong>Day 15:</strong> Testing & debugging, ensure it works end-to-end</li>
+                    </ul>
+                    <div class="pro-tip">
+                        Clone similar GitHub projects as starting point. Modify 30-40% to make it your own contribution.
+                    </div>
+                </div>
+                
+                <div class="phase">
+                    <h3>Days 16-18: Results Generation</h3>
+                    <ul>
+                        <li><strong>Day 16:</strong> Run experiments, collect metrics (accuracy, precision, recall, etc.)</li>
+                        <li><strong>Day 17:</strong> Create visualizations (graphs, charts, confusion matrix)</li>
+                        <li><strong>Day 18:</strong> Compare with baseline methods, document results</li>
+                    </ul>
+                </div>
+                
+                <div class="phase">
+                    <h3>Days 19-20: Presentation & Defense</h3>
+                    <ul>
+                        <li><strong>Day 19:</strong> Create presentation (10-15 slides): Problem → Solution → Results</li>
+                        <li><strong>Day 20:</strong> Practice presentation, prepare for Q&A, defend project</li>
+                    </ul>
+                </div>
+                
+                <div class="phase">
+                    <h3>Days 21-30: Research Paper Writing</h3>
+                    <ul>
+                        <li><strong>Day 21:</strong> Download LaTeX template (IEEE/ACM format), set up Overleaf</li>
+                        <li><strong>Day 22-23:</strong> Write Results section (tables, figures, analysis)</li>
+                        <li><strong>Day 24-25:</strong> Write Methodology section</li>
+                        <li><strong>Day 26-27:</strong> Write Introduction & Literature Review</li>
+                        <li><strong>Day 28:</strong> Write Abstract & Conclusion</li>
+                        <li><strong>Day 29:</strong> Format references (use Zotero), add citations</li>
+                        <li><strong>Day 30:</strong> Proofread entire paper, check formatting guidelines</li>
+                    </ul>
+                    <div class="pro-tip">
+                        Write Results section FIRST (it's easiest with data ready). Introduction is written LAST because you know your story by then.
+                    </div>
+                </div>
+                
+                <div class="phase">
+                    <h3>Days 31-35: Report Finalization</h3>
+                    <ul>
+                        <li><strong>Day 31-32:</strong> Expand paper into detailed project report (add appendices)</li>
+                        <li><strong>Day 33:</strong> Add code snippets, implementation details</li>
+                        <li><strong>Day 34:</strong> Create proper title page, acknowledgments, table of contents</li>
+                        <li><strong>Day 35:</strong> Final formatting, generate PDF, get feedback from advisor</li>
+                    </ul>
+                </div>
+                
+                <div class="phase">
+                    <h3>Days 36-40: Submission & Communication</h3>
+                    <ul>
+                        <li><strong>Day 36:</strong> Research target journals, check scope & guidelines</li>
+                        <li><strong>Day 37:</strong> Prepare cover letter, author details, copyright forms</li>
+                        <li><strong>Day 38:</strong> Submit to journal + preprint server (arXiv)</li>
+                        <li><strong>Day 39:</strong> Submit to 2-3 backup journals/conferences</li>
+                        <li><strong>Day 40:</strong> Email editor for acknowledgment, set up tracking system</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Critical Success Factors -->
+            <div class="section">
+                <h2>🎯 Critical Success Factors</h2>
+                
+                <div class="warning-box">
+                    <h3>✅ Do's</h3>
+                    <ul>
+                        <li>Start with existing datasets (Kaggle, UCI) - saves 7-10 days</li>
+                        <li>Use pre-trained models (BERT, ResNet, etc.) - saves 5-7 days</li>
+                        <li>Work in parallel: literature survey while coding</li>
+                        <li>Keep methodology simple but effective</li>
+                        <li>Document everything from Day 1</li>
+                        <li>Use version control (Git) from the beginning</li>
+                        <li>Focus on one clear contribution</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <h3>❌ Don'ts</h3>
+                    <ul>
+                        <li>Don't collect your own data - too time consuming</li>
+                        <li>Don't build everything from scratch - use libraries</li>
+                        <li>Don't aim for perfection - aim for "working + documented"</li>
+                        <li>Don't read entire papers - strategic reading only</li>
+                        <li>Don't change topic after Day 3</li>
+                        <li>Don't submit to slow journals (6+ month review)</li>
+                        <li>Don't ignore formatting guidelines</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Writing Tips -->
+            <div class="section">
+                <h2>✍️ Research Paper Writing Tips</h2>
+                
+                <div class="phase">
+                    <h3>Paper Structure (Standard Order)</h3>
+                    <ol>
+                        <li><strong>Title:</strong> Clear, concise, includes main keywords</li>
+                        <li><strong>Abstract:</strong> 150-250 words, covers problem-method-results</li>
+                        <li><strong>Introduction:</strong> Problem statement, motivation, contributions</li>
+                        <li><strong>Literature Review:</strong> Related work, comparison table, research gap</li>
+                        <li><strong>Methodology:</strong> System architecture, algorithms, implementation</li>
+                        <li><strong>Results:</strong> Experiments, metrics, visualizations, analysis</li>
+                        <li><strong>Discussion:</strong> Interpret results, compare with others</li>
+                        <li><strong>Conclusion:</strong> Summary, contributions, future work</li>
+                        <li><strong>References:</strong> 20-30 references (properly formatted)</li>
+                    </ol>
+                </div>
+                
+                <div class="pro-tip">
+                    Recommended Writing Order: Results → Methodology → Literature Review → Introduction → Discussion → Conclusion → Abstract → Title. This order is easier because you build from concrete (results) to abstract (title).
+                </div>
+            </div>
+            
+            <!-- Quick Reference Checklist -->
+            <div class="section">
+                <h2>✓ Pre-Submission Checklist</h2>
+                
+                <div class="phase">
+                    <h3>Before Submitting Paper</h3>
+                    <ul style="list-style-type: none;">
+                        <li>☐ All figures have captions and are referenced in text</li>
+                        <li>☐ All tables are properly formatted</li>
+                        <li>☐ References are in correct format (IEEE/ACM/APA)</li>
+                        <li>☐ Paper follows journal template exactly</li>
+                        <li>☐ Abstract is within word limit</li>
+                        <li>☐ All sections are complete</li>
+                        <li>☐ Spelling and grammar checked</li>
+                        <li>☐ Plagiarism checked (Turnitin/iThenticate)</li>
+                        <li>☐ Code is uploaded to GitHub with README</li>
+                        <li>☐ All co-authors have approved</li>
+                        <li>☐ Cover letter prepared</li>
+                        <li>☐ Author information complete</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Final Tips -->
+            <div class="section">
+                <h2>🚀 Final Acceleration Tips</h2>
+                
+                <div class="shortcut-grid">
+                    <div class="shortcut-card">
+                        <h3>Time Savers</h3>
+                        <ul>
+                            <li>Use AI tools for initial drafts</li>
+                            <li>Parallel tasking: write while code runs</li>
+                            <li>Template everything possible</li>
+                            <li>Batch similar tasks together</li>
+                            <li>Set hard deadlines for each phase</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="shortcut-card">
+                        <h3>Quality Shortcuts</h3>
+                        <ul>
+                            <li>Peer review with classmates</li>
+                            <li>Use spell/grammar checkers</li>
+                            <li>Follow published paper structures</li>
+                            <li>Get advisor feedback early</li>
+                            <li>Test code thoroughly before results</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="shortcut-card">
+                        <h3>Stress Management</h3>
+                        <ul>
+                            <li>Break work into daily targets</li>
+                            <li>Celebrate small milestones</li>
+                            <li>Keep buffer days (2-3 days)</li>
+                            <li>Sleep and exercise regularly</li>
+                            <li>Ask for help when stuck</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Remember:</strong> This is an aggressive timeline. Quality matters, but perfect is the enemy of done.</p>
+            <p>Focus on completing a working project with clear societal impact and proper documentation.</p>
+            <p style="margin-top: 20px; opacity: 0.8;">Created for CS Students | Fast-Track Research Guide</p>
+        </footer>
+    </div>
+</body>
+</html>
